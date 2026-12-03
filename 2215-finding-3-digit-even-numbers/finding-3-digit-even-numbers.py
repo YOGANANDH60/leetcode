@@ -1,16 +1,15 @@
+from collections import Counter
 class Solution:
     def findEvenNumbers(self, digits: list[int]) -> list[int]:
-        ans = set()
-        n = len(digits)
-        for i in range(n):
-            for j in range(n):
-                for k in range(n):
-                    if i == j or i == k or j == k:
-                        continue
-                    sub = digits[i]*100 + digits[j] *10 +digits[k]
-                    if sub % 2 == 0 and sub >= 100:
-                        ans.add(sub)
-        ans = list(ans)
-        ans.sort()
+        counts = Counter(digits)
+        ans = []
+
+        for num in range(100, 1000, 2):  
+            d1, d2, d3 = num // 100, (num // 10) % 10, num % 10
+            num_counts = Counter([d1, d2, d3])
+
+            if all(counts[d] >= count for d, count in num_counts.items()):
+                ans.append(num)
+
         return ans
-        
+            
