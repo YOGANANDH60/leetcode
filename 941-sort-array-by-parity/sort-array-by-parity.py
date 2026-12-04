@@ -9,7 +9,7 @@ class Solution:
                 nums[l],nums[r] = nums[r],nums[l]
                 l +=1
                 r -=1
-                
+                continue
             if nums[l] % 2 == 0:
                 l +=1
             if nums[r] %2 !=0:
