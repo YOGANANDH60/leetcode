@@ -4,9 +4,11 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
-        v = Counter(nums)
+        result = 0
 
-        for i in v:
-            if v[i] == 1:
-                return i
+        for i in nums:
+            result = result ^ i
+        
+        return result
+        
         
